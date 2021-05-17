@@ -44,9 +44,9 @@ TODO
 
 # Cooking output
 
-The cooking process will add a new folder to the final version of the built mod - `CookedPCConsole`. It will contain the seekfree packages (all extensions will be changed to `.upk`, even for maps) and TFCs - if you provide/reference any textures that go there (e.g. UI textures do not).
+The cooking process will add a new folder to the final version of the built mod - `CookedPCConsole`. It will contain the seekfree packages (all extensions will be changed to `.upk`, even for maps) and the TFCs - if you provide/reference any textures that go there (e.g. UI textures do not).
 
-TODO BuildCache
+However, the actual cooking process produces more files, which do not need to be shipped with your mod, such as `GlobalPersistentCookerData.upk` and others. These are required to maintain the cooking process, "cache" it (avoid recooking SF packages when the original(s) did not change) or are simply unavoidable due to how the cooker is implemented (e.g. they would be used if we were cooking the actual game). These files (together with the original copies of the SF packages + TFCs) reside in `BuildCache\PublishedCookedPCConsole` of your mod project. Delete this folder if you want to force a full recook
 
 # Pitfalls and peculiarities of cooking
 
