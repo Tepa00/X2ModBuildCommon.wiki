@@ -36,11 +36,62 @@ After you prepared your assets for cooking, you need to tell the build script wh
 * `sfMaps` - each element of the array is the name of a map (sans the extension, `.umap`) which will be made SeekFree
 * `sfCollectionMaps` - extremely advanced, see section below
 
-Remember - not every package needs to be seekfree. It's perfectly fine (and intended) to have packages which are meant to be only referenced by other packages (or levels) and never loaded directly. Since the cooker will "pack" everything together anyway, you can separate your packages however you wish - by content type (e.g. specific packages for animations, materials, meshes, etc.), by max size, etc.
+Remember - not every package needs to be seekfree. It's perfectly fine (and intended) to have packages which are meant to be only referenced by other packages (or levels) and never loaded directly. Since the cooker will "pack" everything together anyway, you can separate your packages however you wish - by content type (e.g. specific packages for animations, materials, meshes, etc.), by feature/purpose/segment/part, by max size, etc.
 
 ## Collection maps
 
-TODO
+> **DANGER**: If you misuse this feature, your assets will simply not load at all
+
+Sometimes you want to be able to load arbitrary assets from several packages at the same time. A simple example would be several custom UI elements which you expect the player to see while in strategy, with a package per each UI element. The simplest solution would be to make each of those packages SF standalone and add them to the `MapContent` (see [Textures loaded by UI](#textures-loaded-by-ui)). However, there are 2 slight issues with this approach:
+
+* Players using an HDD will experience longer loading time (due to the HDD jumping around to read the different packages - the exact scenario SeekFree approach was designed to avoid)
+* (Different use case) If more than 1 of these packages reference the same shared asset, said asset will be duplicated - inlined into each SF package
+
+A "simple" approach would be to create a "collection package" that will have nothing but an `ObjectReferencer` (or a set of them) to cause the cooker to inline the objects from the individual "source" packages. The degree to which this approach is laborious and error-prone cannot be understated as you have to list each and every object individually. Instead, we can use UE3's `PackagesToForceCookPerMap` to cause our packages to be made SF and packaged together into a single file - the "map". In this case, the assets will always be available as long as the map is loaded.
+
+Here's an example from the Covert Infiltration mod:
+
+```json
+"sfCollectionMaps": [
+	{
+		"name": "StrategyCollection_CI",
+		"packages": [
+			"GeoscapeMesh_CI",
+			"UILibrary_CI_ChainPreview",
+			"UILibrary_CovertInfiltration"
+		]
+	}
+]
+```
+
+This will create a single SF map - `StrategyCollection_CI` - which will include everything from the 3 packages.
+
+> You don't need to provide a `CollectionMap.umap` (e.g. `StrategyCollection_CI.umap` in the example above) - the build script will provide it for you, since in most cases it will be empty. If you do want something in the map itself, just create the file yourself inside the `ContentForCook` directory and it will be used instead
+
+**Important**: the assets inside the collection will be available **only while the map is loaded** - otherwise the game will simply have no idea where to look for these assets
+
+### Loading collection maps
+
+#### MapContent
+
+Continuing the above example, we want our `StrategyCollection_CI` to be always loaded while, well, in strategy. We can use our trusty `Content.MapContent` config while abusing the fact that maps are also unreal packages:
+
+```ini
+[Content.MapContent]
+.Map=Avenger_Root
++Package=StrategyCollection_CI
+```
+
+#### Other approaches
+
+Any way to load a map will work for this scenario. For example, you can manually control the loading state using
+
+```unrealscript
+`MAPS.AddStreamingMap();
+`MAPS.RemoveStreamingMapByName();
+```
+
+> **NOTE**: While there is no reason to believe that the above will not work, it has not been tested
 
 # Cooking output
 
