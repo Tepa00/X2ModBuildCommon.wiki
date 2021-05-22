@@ -2,6 +2,8 @@ Asset cooking is a process that can yield great benefits but it's an advanced te
 
 > **IMPORTANT**: Do not skip or skim the link above. You will not understand what this article talks about
 
+Also be aware that if you didn't fix the `TLE` issue with your SDK, the cooker will simply crash without any output. You can find the instructions [on the wiki](https://www.reddit.com/r/xcom2mods/wiki/firsttime)
+
 # How is mod asset cooking is implemented?
 
 Unreal Engine has no concept of "projects" before version 4 - it does support DLC/mod ("usermode") cooking but FXS has made some changes to the cooker so that functionality no longer works as described in the UE3 docs. As such a different approach was taken. The mod assets are "injected" into the SDK's content and then we cook, for all intents and purposes, the game itself. However, before doing that, we also make some modifications to avoid cooking all the game's packages for a few reasons:
