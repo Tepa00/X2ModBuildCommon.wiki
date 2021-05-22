@@ -30,7 +30,7 @@ As mentioned before, not all assets are good candidates for cooking. As such, th
 
 > **Important**: assets in the `ContentForCook` directory cannot reference objects from your packages inside the `Content` folder - the cooker will simply not find the latter. This limitation is on purpose - it prevents you from accidentally duplicating your own assets
 
-After you prepared your assets for cooking, you need to tell the build script what you want to do with them. To do that, you must first setup [[ContentOptions.json]] and then set the cooking options (setting any of them enables asset cooking, otherwise it's skipped).
+After you prepared your assets for cooking, you need to tell the build script what you want to do with them. To do that, you must first setup [ContentOptions.json](https://github.com/X2CommunityCore/X2ModBuildCommon/blob/main/README.md#content-options) and then set the cooking options (setting any of them enables asset cooking, otherwise it's skipped).
 
 * `sfStandalone` - each element of the array is the name of a package (sans the extension, `.upk`) which will be made SeekFree Standalone
 * `sfMaps` - each element of the array is the name of a map (sans the extension, `.umap`) which will be made SeekFree
