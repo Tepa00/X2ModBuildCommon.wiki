@@ -81,7 +81,7 @@ Continuing the above example, we want our `StrategyCollection_CI` to be always l
 ```ini
 [Content.MapContent]
 .Map=Avenger_Root
-+Package=StrategyCollection_CI
+.Package=StrategyCollection_CI
 ```
 
 #### Other approaches
@@ -130,7 +130,7 @@ For example, if the texture is a part of a custom UI that the player will intera
 ```ini
 [Content.MapContent]
 .Map=Avenger_Root
-+Package=YourPackageWithTexture
+.Package=YourPackageWithTexture
 ```
 
 > **IMPORTANT**: If you use `+Map`, your config will be ignored if the player doesn't have DLC2
