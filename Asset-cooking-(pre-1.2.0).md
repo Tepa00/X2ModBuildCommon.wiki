@@ -1,3 +1,9 @@
+**IMPORTANT**: This guide is applicable only X2MBC versions prior to 1.2.0. The guide for current version can be found at https://github.com/X2CommunityCore/X2ModBuildCommon/wiki/Asset-cooking
+
+
+***
+
+
 Asset cooking is a process that can yield great benefits but it's an advanced technique so to use it correctly (and to avoid making the situation worse) you must understand the [theory behind it](https://www.reddit.com/r/xcom2mods/wiki/wotc_modding/cooking). Note that that article was written before a workable way to cook mod assets was found.
 
 > **IMPORTANT**: Do not skip or skim the link above. You will not understand what this article talks about
