@@ -135,3 +135,15 @@ For example, if the texture is a part of a custom UI that the player will intera
 > **IMPORTANT**: If you use `+Map`, your config will be ignored if the player doesn't have DLC2
 
 Note: this is the approach that FXS uses for their UI
+
+## TFC incremental self-bloat
+
+There is no DLC-specific GPCD (every cooker invocation starts from the shipped one) so the cooker doesn't know what textures are already included in your TFCs - editing a package with textures, even if the textures were not changed, will cause the textures to be dumped again into your TFCs.
+
+X2MBC will warn you if your TFCs grew (and by how much). While your mod will continue to properly function, a full recook is recommended before distributing your mod (e.g. by publishing to workshop).
+
+**IMPORTANT**: do not attempt to manually fix bloat by selectively deleting packages or `.tfc` files. A full recook is the only correct solution.
+
+## Map up-to-dateness checking
+
+The map/level up-to-dateness check currently doesn't fully consider dependencies ([#47](https://github.com/X2CommunityCore/X2ModBuildCommon/issues/47)). If you changed something and the map isn't being recooked, either force a full recook or delete the specific map from `Published\CookedPCConsole`.
