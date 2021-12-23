@@ -178,3 +178,9 @@ The cooking pipeline was developed with WOTC in mind. It technically works with 
 * If your packages contain or reference streamed textures, they will most likely not work for neither vanilla game nor WOTC
 * Voicepacks are confirmed to work in both vanilla game and WOTC
 * Animations, UI textures, etc. (everything that doesn't involve TFCs/streamed textures) will likely work in both vanilla and WOTC, but was not tested
+
+## Same package name as one from SDK/game
+
+While it's possible to override a package at runtime by providing one with the the same name, it's not possible to cook such package right now due to X2MBC bug ([#76](https://github.com/X2CommunityCore/X2ModBuildCommon/issues/76)).
+
+If you attempt to, the cooked package will be exactly the same as the game one.
