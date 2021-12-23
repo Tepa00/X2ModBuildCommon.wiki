@@ -170,3 +170,11 @@ If there is potential waste in your TFC files, X2MBC will warn you (see above).
 ## Map up-to-dateness checking
 
 The map/level up-to-dateness check currently doesn't fully consider dependencies ([#47](https://github.com/X2CommunityCore/X2ModBuildCommon/issues/47)). If you changed something and the map isn't being recooked, either force a full recook or delete the specific map from `Published\CookedPCConsole`.
+
+## Cooking using vanilla SDK
+
+The cooking pipeline was developed with WOTC in mind. It technically works with vanilla SDK, but there are caveats:
+
+* If your packages contain or reference streamed textures, they will most likely not work for neither vanilla game nor WOTC
+* Voicepacks are confirmed to work in both vanilla game and WOTC
+* Animations, UI textures, etc. (everything that doesn't involve TFCs/streamed textures) will likely work in both vanilla and WOTC, but was not tested
