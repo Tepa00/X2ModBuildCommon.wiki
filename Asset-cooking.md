@@ -140,9 +140,32 @@ Note: this is the approach that FXS uses for their UI
 
 There is no DLC-specific GPCD (every cooker invocation starts from the shipped one) so the cooker doesn't know what textures are already included in your TFCs - editing a package with textures, even if the textures were not changed, will cause the textures to be dumped again into your TFCs.
 
-X2MBC will warn you if your TFCs grew (and by how much). While your mod will continue to properly function, a full recook is recommended before distributing your mod (e.g. by publishing to workshop).
+X2MBC will warn you if your TFCs grew (and by how much). While your mod will continue to properly function, a full recook is recommended before distributing your mod (e.g. by publishing to workshop). Example:
+
+```
+Name                                                   OriginalSize CurrentSize Increase
+----                                                   ------------ ----------- --------
+CharTextures-a_InfiltratorsDisguises_DLCTFC_XPACK_.tfc 8.22 MB      16.43 MB    2x      
+
+
+
+WARNING: TFC files grew since initial creation. This could indicate data duplication.
+Your mod will still function normally, but the file size might be larger than needed
+(i.e. useless data present). See above for details.
+You should consider doing a full rebuild before distributing your mod (e.g. via the workshop).
+```
 
 **IMPORTANT**: do not attempt to manually fix bloat by selectively deleting packages or `.tfc` files. A full recook is the only correct solution.
+
+## `Texture file cache waste exceeds 127 MByte`
+
+```
+Warning, Texture file cache waste exceeds 127 MByte. Please consider a full recook!
+```
+
+This warning is coming from base game TFC files. You should ignore it - it's not relevant to your assets and there is nothing you can do about it.
+
+If there is potential waste in your TFC files, X2MBC will warn you (see above).
 
 ## Map up-to-dateness checking
 
